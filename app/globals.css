@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  /* Surfaces */
+  --color-brand-surface: #F7F5F0;   /* page background, warm off-white */
+  --color-brand-white: #FFFFFF;     /* card surfaces */
+ 
+  /* Ink */
+  --color-brand-ink: #2B2A28;       /* primary text, soft black not pure black */
+  --color-brand-ink-soft: #8A8780;  /* secondary text */
+  --color-brand-ink-faint: #C7C3B8; /* tertiary / placeholder */
+ 
+  /* Accents */
+  --color-brand-sage: #7FA98E;      /* primary accent — income, positive, active nav */
+  --color-brand-sage-soft: #E3EDE6; /* sage tint for chips/fills */
+  --color-brand-coral: #E8927C;     /* outflow, spending */
+  --color-brand-coral-soft: #FBE9E3;/* coral tint for chips/fills */
+  --color-brand-butter: #F3D17A;    /* highlight / savings */
+  --color-brand-butter-soft: #FBF1DA;
+  --color-brand-sky: #8FB7D9;       /* tertiary accent — investments */
+  --color-brand-sky-soft: #E7F0F7;
+ 
+  /* Lines (hairline only, never used as a "border" visually — used at 1px, low contrast) */
+  --color-brand-line: #ECE9E1;
+ 
+  /* Radius scale — generous, rounded, "cute" */
+  --radius-brand-sm: 12px;
+  --radius-brand-md: 20px;
+  --radius-brand-lg: 28px;
+  --radius-brand-pill: 999px;
+}
+
+body {
+  font-family: var(--font-erode);
+}
+
+.font-heading {
+  font-family: var(--font-recia);
+}
+
+.font-body {
+  font-family: var(--font-erode);
+}

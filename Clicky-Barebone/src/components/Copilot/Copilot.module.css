@@ -1,0 +1,82 @@
+.guideCursor {
+  position: absolute;
+  z-index: 10002;
+  pointer-events: none;
+  transition: none; /* No transition initially */
+}
+
+.guideCursor.moving {
+  transition: top 1s cubic-bezier(0.25, 1, 0.5, 1), left 1s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes pulseRipple {
+  0% { transform: scale(0.95); opacity: 1; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+
+.walkthroughTooltip {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 18px 20px 48px;
+  border-radius: 16px;
+  width: 280px;
+  pointer-events: auto;
+  box-shadow: 0 20px 40px -8px rgba(0, 0, 0, 0.15), 0 8px 16px -4px rgba(0, 0, 0, 0.05);
+  animation: slideUpTooltip 0.4s ease 0.8s backwards; /* Delay appearance until mouse mostly arrives */
+  z-index: 10001;
+  font-family: 'Inter', sans-serif;
+}
+
+.walkthroughTooltip::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(255, 255, 255, 0.95);
+}
+
+.tooltipContent {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.tooltipNext {
+  background: #7FA98E;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  float: right;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px -4px rgba(127, 169, 142, 0.4);
+}
+
+.tooltipNext:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgba(127, 169, 142, 0.6);
+  background: #6B937A;
+}
+
+.tooltipNext:active {
+  transform: translateY(0);
+}
+
+@keyframes slideUpTooltip {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}

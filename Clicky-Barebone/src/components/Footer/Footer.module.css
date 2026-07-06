@@ -1,0 +1,189 @@
+/* ===== FOOTER - Pixel-perfect match to sbi.bank.in ===== */
+
+.footer {
+  margin-top: auto;
+}
+
+/* Upper bar: dark navy with pipe-separated links */
+.upperBar {
+  background: var(--idbi-primary);
+  border-top: 3px solid var(--idbi-gold);
+}
+
+.upperInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+}
+
+.upperLink {
+  color: rgba(255,255,255,0.75) !important;
+  font-size: 11px;
+  padding: 0 10px;
+  border-right: 1px solid rgba(255,255,255,0.25);
+  text-decoration: none;
+  line-height: 1.8;
+  transition: color 0.15s;
+}
+
+.upperLink:hover {
+  color: var(--idbi-gold-light) !important;
+}
+
+.upperLink:last-child {
+  border-right: none;
+}
+
+/* Link grid: deep navy */
+.linkGrid {
+  background: var(--idbi-navy);
+}
+
+.linkGridInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  padding: 24px 16px;
+}
+
+.linkColumn {
+  min-width: 0;
+}
+
+.columnTitle {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--idbi-gold);
+  margin-bottom: 12px;
+  letter-spacing: 0.3px;
+}
+
+.columnLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.columnLink {
+  color: rgba(255,255,255,0.65) !important;
+  font-size: 11px;
+  padding: 2px 0;
+  text-decoration: none;
+  transition: color 0.15s;
+  line-height: 1.5;
+  display: block;
+}
+
+.columnLink:hover {
+  color: var(--idbi-gold-light) !important;
+}
+
+/* Disclaimer: golden background */
+.disclaimer {
+  background: var(--idbi-gold);
+}
+
+.disclaimerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 10px 16px;
+}
+
+.disclaimerText {
+  font-size: 11px;
+  color: var(--idbi-primary-deeper);
+  line-height: 1.6;
+}
+
+.disclaimerText strong {
+  color: #c0392b;
+}
+
+.disclaimerEmail {
+  color: var(--idbi-primary-deeper) !important;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Bottom bar */
+.bottomBar {
+  background: var(--idbi-primary-deeper);
+}
+
+.bottomInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  gap: 16px;
+}
+
+.copyright {
+  font-size: 11px;
+  color: rgba(255,255,255,0.5);
+}
+
+.socialLinks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.socialLink {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7) !important;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.socialLink:hover {
+  background: var(--idbi-gold);
+  color: var(--idbi-primary-deeper) !important;
+}
+
+.viewInfo {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .linkGridInner {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .linkGridInner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .bottomInner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .linkGridInner {
+    grid-template-columns: 1fr;
+  }
+}

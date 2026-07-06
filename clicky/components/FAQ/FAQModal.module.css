@@ -1,0 +1,141 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 31, 68, 0.7);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalContent {
+  background: #fff;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 600px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  animation: slideUp 0.3s ease-out;
+}
+
+.modalHeader {
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e4ea;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1a5e;
+  color: white;
+  border-radius: 8px 8px 0 0;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.closeBtn:hover {
+  opacity: 1;
+}
+
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.faqItem {
+  border: 1px solid #e0e4ea;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.faqQuestion {
+  width: 100%;
+  text-align: left;
+  background: #f8f9fc;
+  border: none;
+  padding: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a5e;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.faqQuestion:hover {
+  background: #eef1f6;
+}
+
+.faqIcon {
+  font-size: 18px;
+  font-weight: 400;
+  color: #e8a317;
+}
+
+.faqAnswer {
+  padding: 0 16px;
+  max-height: 0;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+  background: white;
+}
+
+.faqAnswer p {
+  margin: 0;
+  padding: 16px 0;
+  color: #555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.faqItemOpen .faqQuestion {
+  background: #1a1a5e;
+  color: white;
+}
+
+.faqItemOpen .faqIcon {
+  color: white;
+}
+
+.faqItemOpen .faqAnswer {
+  max-height: 200px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

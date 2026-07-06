@@ -1,0 +1,200 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.pageHeader {
+  background: linear-gradient(135deg, var(--idbi-primary, #005d4b) 0%, var(--idbi-navy, #004d3d) 100%);
+  color: white;
+  padding: 60px 0;
+  text-align: center;
+  border-bottom: 4px solid var(--idbi-orange, #F58220);
+}
+
+.pageHeader h1 {
+  font-family: var(--font-heading);
+  font-size: 40px;
+  margin-bottom: 16px;
+}
+
+.pageHeader p {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.contentSection {
+  padding: 60px 0;
+  background: #f4f6f9;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 40px;
+}
+
+.calculatorCard {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.calculatorCard h2 {
+  color: #1a1a5e;
+  margin-bottom: 24px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.formGroup input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.calcBtn {
+  width: 100%;
+  padding: 14px;
+  background: #00b0d3;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.calcBtn:hover {
+  background: #0099b8;
+}
+
+.resultBox {
+  margin-top: 30px;
+  padding: 20px;
+  background: #eef7ff;
+  border-radius: 8px;
+  text-align: center;
+  border: 1px solid #d0e4f5;
+  animation: fadeIn 0.3s ease;
+}
+
+.resultBox p {
+  color: #555;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.resultBox h3 {
+  color: #2a4db0;
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.applyBtn {
+  display: inline-block;
+  background: #e8a317;
+  color: #1a1a5e;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.applyBtn:hover {
+  background: #f5c842;
+}
+
+.productsList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.productCard {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.productIcon {
+  font-size: 48px;
+  background: #f0f4f8;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.productInfo h3 {
+  color: #1a1a5e;
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.productInfo p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.linkBtn {
+  color: #00b0d3;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

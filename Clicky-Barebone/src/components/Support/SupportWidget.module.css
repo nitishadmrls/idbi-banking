@@ -1,0 +1,179 @@
+.widgetContainer {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 5000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.floatingBubble {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--idbi-primary);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+}
+
+.floatingBubble:hover {
+  transform: scale(1.1);
+  background: var(--idbi-primary-dark);
+}
+
+.bubbleHidden {
+  transform: scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.widgetPanel {
+  background: white;
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+  margin-bottom: 16px;
+  animation: slideUp 0.3s ease-out;
+  border: 1px solid #e0e4ea;
+}
+
+.panelHeader {
+  background: var(--idbi-primary);
+  color: white;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panelHeader h4 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.closeBtn:hover {
+  opacity: 1;
+}
+
+.panelBody {
+  padding: 20px;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.idleState {
+  text-align: center;
+}
+
+.idleState p {
+  color: #555;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.callBtn {
+  width: 100%;
+  padding: 12px;
+  background: var(--idbi-gold);
+  color: var(--idbi-primary);
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.callBtn:hover {
+  background: var(--idbi-gold-light);
+}
+
+.dialingState, .connectedState, .endedState {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.pulsingIcon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  animation: pulse 1.5s infinite;
+}
+
+.agentAvatar {
+  font-size: 48px;
+  margin-bottom: 8px;
+}
+
+.callTimer {
+  font-family: monospace;
+  font-size: 16px;
+  color: #2ecc71;
+  font-weight: bold;
+  margin: 8px 0 16px;
+}
+
+.endCallBtn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.endCallBtn:hover {
+  background: #c0392b;
+}
+
+.endedState p {
+  color: #333;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.smallText {
+  font-size: 12px;
+  color: #888 !important;
+  font-weight: normal !important;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+  100% { transform: scale(1); opacity: 1; }
+}

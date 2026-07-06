@@ -1,0 +1,404 @@
+.pageWrapper {
+  min-height: 100vh;
+  background: #ffffff;
+  font-family: Arial, Helvetica, sans-serif; /* Classic web-safe font */
+  color: #333;
+}
+
+/* Header */
+.headerTop {
+  display: flex;
+  justify-content: flex-end;
+  padding: 4px 20px;
+  font-size: 11px;
+  color: #666;
+}
+
+.topLinks a {
+  color: #666;
+  text-decoration: none;
+  margin: 0 4px;
+}
+
+.topLinks a:hover {
+  text-decoration: underline;
+}
+
+.headerMain {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+.logoArea {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logoIcon {
+  width: 44px;
+  height: 44px;
+  background: var(--idbi-accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.keyhole {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border-radius: 50%;
+  position: relative;
+}
+
+.keyhole::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 10px;
+  background: white;
+  top: 10px;
+  left: 4px;
+  border-radius: 2px;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.sbiText {
+  color: var(--idbi-primary);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+
+.onlineText {
+  color: var(--idbi-accent);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-top: -2px;
+}
+
+.promoButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.promoBtn {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.promoYono { background: var(--idbi-gold); }
+.promoHome { background: var(--idbi-primary); }
+.promoWealth { background: var(--idbi-primary); }
+.promoWorld { background: white; color: var(--idbi-primary); border: 1px solid var(--idbi-primary); padding: 5px 9px;}
+.promoInterest { background: var(--idbi-accent); }
+
+/* Primary Navbar */
+.primaryNav {
+  background: var(--idbi-accent);
+  display: flex;
+  padding-left: 20px;
+}
+
+.navItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 8px 24px;
+  min-width: 120px;
+  text-align: center;
+}
+
+.navItem:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.activeNav {
+  background: var(--idbi-primary) !important;
+}
+
+.navIcon {
+  font-size: 20px;
+  background: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--idbi-primary);
+  margin-bottom: 4px;
+}
+
+/* Warnings and Breadcrumbs */
+.warningBanner {
+  color: #d86600;
+  font-size: 13px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.breadcrumbBar {
+  background: var(--idbi-primary);
+  color: white;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+/* Layout Container */
+.mainContainer {
+  display: flex;
+  max-width: 1200px;
+  margin: 10px auto;
+  gap: 20px;
+  padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.sideMenu {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  border: 1px solid #ccc;
+  border-bottom: none;
+}
+
+.sideMenu li {
+  border-bottom: 1px solid #ccc;
+}
+
+.sideMenu a {
+  display: block;
+  padding: 10px 12px;
+  color: #333;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.sideMenu a:hover {
+  background: #f5f5f5;
+}
+
+.activeMenu a {
+  background: var(--idbi-primary) !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+.sideMenuHeader {
+  background: #f0f0f0;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid #ccc;
+  border-bottom: none;
+}
+
+.dropdownToggle {
+  display: flex;
+  justify-content: space-between;
+}
+
+.caret {
+  font-size: 10px;
+}
+
+/* Content Area */
+.contentArea {
+  flex: 1;
+}
+
+.sectionBlock {
+  margin-bottom: 30px;
+}
+
+.sectionHeader {
+  background: rgba(0, 131, 108, 0.06);
+  color: var(--idbi-primary);
+  padding: 10px 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border: 1px solid rgba(0, 131, 108, 0.15);
+  border-radius: 4px 4px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sectionIcon {
+  font-size: 18px;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+  border-top: none;
+}
+
+.dataTable th, .dataTable td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 13px;
+}
+
+.dataTable th {
+  font-weight: bold;
+  color: #555;
+  background: #fafafa;
+}
+
+/* --- Profile Form --- */
+.formContainer {
+  padding: 20px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+  max-width: 400px;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.inputField {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.saveBtn {
+  background: var(--idbi-primary);
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.saveBtn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* --- Spend Analyzer Chart --- */
+.chartContainer {
+  padding: 30px;
+  height: 300px;
+}
+
+.cssChart {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  gap: 40px;
+  padding-bottom: 30px;
+  border-bottom: 2px solid #ddd;
+  border-left: 2px solid #ddd;
+  padding-left: 20px;
+}
+
+.barWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  flex: 1;
+  max-width: 80px;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.bar:hover {
+  opacity: 0.8;
+}
+
+.barWrap span {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #555;
+  font-weight: bold;
+}
+
+.rightAlign {
+  text-align: right !important;
+}
+
+.mutedText {
+  color: #888;
+  font-size: 11px;
+}
+
+.linkBtn {
+  background: none;
+  border: none;
+  color: var(--idbi-accent);
+  text-decoration: underline;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0;
+}
+
+.linkBtn:hover {
+  color: var(--idbi-primary);
+}
+
+.balanceValue {
+  color: var(--idbi-primary);
+  font-size: 15px;
+}
+
+.tableFooterLinks {
+  padding: 10px 0;
+}
+
+.tableFooterLinks a {
+  color: var(--idbi-accent);
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.tableFooterLinks a:hover {
+  color: var(--idbi-primary);
+}

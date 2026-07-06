@@ -1,0 +1,512 @@
+/* ===== HEADER - Pixel-perfect match to sbi.bank.in ===== */
+
+/* --- Tier 1: Utility Bar --- */
+.utilityBar {
+  background: var(--idbi-primary);
+  height: 32px;
+  position: relative;
+  z-index: 1001;
+}
+
+.utilityInner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 100%;
+}
+
+.utilityLeft,
+.utilityRight {
+  display: flex;
+  align-items: center;
+}
+
+.utilityLink {
+  color: #ccc !important;
+  font-size: 11px;
+  padding: 0 10px;
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.25);
+  line-height: 32px;
+  transition: color 0.15s;
+  text-decoration: none;
+}
+
+.utilityLink:hover {
+  color: #fff !important;
+}
+
+.utilityLeft .utilityLink:last-child {
+  border-right: 1px solid rgba(255,255,255,0.25);
+}
+
+.utilityRight .utilityLink:last-child {
+  border-right: none;
+}
+
+.skipLink {
+  color: #f0c040 !important;
+  border: 1px solid #f0c040 !important;
+  border-right: 1px solid #f0c040 !important;
+  padding: 2px 10px;
+  font-size: 11px;
+  margin-right: 4px;
+  line-height: normal;
+  border-radius: 2px;
+}
+
+.highlightLink {
+  color: var(--idbi-gold) !important;
+  font-weight: 600;
+}
+
+.netBankingBtn {
+  background: var(--idbi-gold);
+  color: var(--idbi-primary) !important;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 2px;
+  margin-left: 8px;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  line-height: normal;
+  transition: background 0.15s;
+}
+
+.netBankingBtn:hover {
+  background: var(--idbi-gold-light);
+  color: var(--idbi-primary) !important;
+}
+
+/* --- Tier 2: Main Nav --- */
+.mainNav {
+  background: #fff;
+  height: 50px;
+  border-bottom: none;
+  position: relative;
+  z-index: 1000;
+}
+
+.mainNavInner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  height: 100%;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none !important;
+  flex-shrink: 0;
+  margin-right: 24px;
+}
+
+.logoKeystone {
+  flex-shrink: 0;
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logoSBI {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--idbi-primary);
+  letter-spacing: 1px;
+}
+
+.logoTagline {
+  font-size: 8px;
+  color: #666;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.logoTagline em {
+  color: var(--idbi-gold);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* Segment Nav */
+.segmentNav {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 0;
+}
+
+.segmentTab {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--idbi-primary);
+  padding: 6px 12px;
+  border-radius: 3px;
+  transition: all 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+
+.segmentTab:hover {
+  background: rgba(0,131,108,0.06);
+  color: var(--idbi-accent);
+}
+
+.segActive {
+  background: var(--idbi-accent);
+  color: #fff !important;
+}
+
+.segActive:hover {
+  background: var(--idbi-primary-dark);
+  color: #fff !important;
+}
+
+.segWealth {
+  color: #666 !important;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.segGreen {
+  color: #1a8c3e !important;
+  font-weight: 700;
+}
+
+.segChakra {
+  color: var(--idbi-orange) !important;
+  font-weight: 700;
+}
+
+.segYono {
+  color: var(--idbi-gold) !important;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Search */
+.searchArea {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.searchInput {
+  width: 120px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  border-right: none;
+  font-size: 12px;
+  outline: none;
+  height: 30px;
+  color: #333;
+}
+
+.searchInput:focus {
+  border-color: var(--idbi-accent);
+}
+
+.searchBtn {
+  width: 30px;
+  height: 30px;
+  background: none;
+  border: 1px solid #ccc;
+  border-left: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--idbi-accent);
+  cursor: pointer;
+}
+
+.mobileToggle {
+  display: none;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 22px;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--idbi-primary);
+  border-radius: 2px;
+}
+
+/* --- Tier 3: Sub Nav --- */
+.subNav {
+  background: var(--gradient-subnav);
+  position: relative;
+  z-index: 999;
+}
+
+.subNavInner {
+  max-width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 10px;
+}
+
+.subNavItemWrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.subNavItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 8px;
+  transition: all 0.15s;
+  white-space: nowrap;
+  text-decoration: none;
+  width: 100%;
+  text-align: center;
+}
+
+.subNavItem:hover,
+.subNavItemActive {
+  background: rgba(255,255,255,0.12);
+  color: #fff !important;
+}
+
+.subNavIcon {
+  font-size: 14px;
+}
+
+.subNavLabel {
+  font-size: 12px;
+}
+
+/* --- Mega Menu --- */
+.megaMenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 580px;
+  background: #fff;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+  z-index: 1100;
+  animation: slideDown 0.2s ease forwards;
+  border-top: 3px solid var(--idbi-gold);
+}
+
+.megaMenuInner {
+  padding: 20px;
+}
+
+.megaMenuTitle {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #f0f0f0;
+}
+
+.megaMenuColumns {
+  display: flex;
+  gap: 28px;
+}
+
+.megaMenuCol {
+  flex: 1;
+  min-width: 150px;
+}
+
+.megaMenuColHeading {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+  margin-bottom: 8px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--idbi-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.megaMenuList {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.megaMenuLink {
+  display: block;
+  font-size: 11px;
+  color: #333 !important;
+  padding: 4px 6px;
+  border-radius: 3px;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+
+.megaMenuLink:hover {
+  background: #f0f4f8;
+  color: var(--idbi-accent) !important;
+  padding-left: 10px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .segmentTab {
+    font-size: 10px;
+    padding: 5px 6px;
+  }
+  .subNavItem {
+    font-size: 10px;
+    padding: 8px 4px;
+  }
+  .subNavIcon {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .utilityBar {
+    display: none;
+  }
+  .mobileToggle {
+    display: block;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .segmentNav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    flex-direction: column;
+    padding: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    z-index: 1100;
+  }
+  .segmentNavOpen {
+    display: flex;
+  }
+  .searchInput {
+    width: 80px;
+  }
+  .subNavInner {
+    overflow-x: auto;
+    justify-content: flex-start;
+    gap: 0;
+  }
+  .subNavInner::-webkit-scrollbar {
+    display: none;
+  }
+  .megaMenu {
+    position: fixed;
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    min-width: auto;
+    max-height: 60vh;
+    overflow-y: auto;
+    border-radius: 12px 12px 0 0;
+  }
+  .megaMenuColumns {
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* Search Dropdown */
+.searchContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  margin-top: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 100;
+  border: 1px solid #eee;
+}
+
+.searchItem {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f5f5f5;
+  transition: background 0.2s;
+}
+
+.searchItem:hover {
+  background: #f8f9fa;
+}
+
+.searchItem:last-child {
+  border-bottom: none;
+}
+
+.searchType {
+  font-size: 16px;
+}
+
+.searchTitle {
+  font-size: 14px;
+  color: #333;
+  font-weight: 500;
+}
+
+.noResults {
+  padding: 16px;
+  text-align: center;
+  color: #888;
+  font-size: 14px;
+}

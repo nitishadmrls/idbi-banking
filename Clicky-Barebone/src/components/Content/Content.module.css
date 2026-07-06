@@ -1,0 +1,406 @@
+/* ===== CONTENT - Pixel-perfect match to sbi.bank.in ===== */
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* --- Section Title (original: gold left bar + border pill) --- */
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+  padding: 8px 18px;
+  border: 2px solid var(--idbi-gold);
+  border-left: 5px solid var(--idbi-gold);
+  background: #fff;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.titleBar {
+  display: none;
+}
+
+.announcementIcon {
+  font-size: 14px;
+  margin-right: 6px;
+}
+
+/* --- Section wrapper --- */
+.section {
+  padding: 0;
+}
+
+/* --- Content Grid (matches original 3-col layout) --- */
+.contentGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 16px;
+}
+
+/* --- Offers Carousel --- */
+.offersCarousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f9fc;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  margin-top: 12px;
+}
+
+.offersTrack {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.offerSlide {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.offerImage {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.offersDots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+.offerDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s;
+}
+
+.offerDotActive {
+  background: var(--idbi-gold);
+  transform: scale(1.2);
+}
+
+.viewAllRow {
+  text-align: right;
+  margin-top: 8px;
+}
+
+.viewAllLink {
+  color: var(--idbi-accent) !important;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.viewAllLink:hover {
+  text-decoration: underline;
+}
+
+/* --- Training Section --- */
+.trainingSection {
+  padding: 0;
+  text-align: center;
+}
+
+.trainingCard {
+  max-width: 100%;
+  margin: 12px 0;
+  background: var(--idbi-primary);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.trainingCardInner {
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.trainingLogo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trainingLogoCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+
+.trainingLogoText {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 2px;
+}
+
+.trainingTitle {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.trainingSubtitle {
+  font-size: 18px;
+  color: var(--idbi-gold-light);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.trainingBadge {
+  background: #fff;
+  color: var(--idbi-primary);
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 24px;
+  border-radius: 30px;
+  letter-spacing: 0.3px;
+  border: 2px solid var(--idbi-primary);
+}
+
+/* --- Announcements Section --- */
+.announcementsSection {
+  padding: 0;
+}
+
+.announcementsList {
+  margin-top: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #e0e4ea;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.announcementItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--idbi-primary) !important;
+  border-bottom: 1px solid #f0f0f0;
+  text-decoration: none;
+  line-height: 1.5;
+  transition: background 0.15s;
+}
+
+.announcementItem:hover {
+  background: #f8f9fc;
+}
+
+.announcementItem:last-child {
+  border-bottom: none;
+}
+
+.announcementDot {
+  color: #2ecc71;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(46,204,113,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+}
+
+.announcementText {
+  flex: 1;
+  color: var(--idbi-primary);
+}
+
+.newBadge {
+  display: inline-block;
+  background: #e74c3c;
+  color: white;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+/* --- Other Services Section --- */
+.servicesSection {
+  padding: 30px 0;
+  background: #fff;
+}
+
+.servicesTitleRow {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.servicesTitle {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+  padding: 10px 40px;
+  border: 2px solid var(--idbi-primary);
+  border-radius: 30px;
+  background: #fff;
+  letter-spacing: 1px;
+}
+
+.servicesWrapper {
+  position: relative;
+}
+
+.servicesScroll {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  border: 1px solid #e0e4ea;
+  margin: 0 16px;
+}
+
+.servicesScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.serviceCard {
+  flex-shrink: 0;
+  width: calc(100% / 6);
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 12px;
+  background: #fff;
+  color: var(--idbi-primary) !important;
+  text-align: center;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-right: 1px solid #e0e4ea;
+}
+
+.serviceCard:last-child {
+  border-right: none;
+}
+
+.serviceCard:hover {
+  background: var(--idbi-accent);
+  color: #fff !important;
+}
+
+.serviceIcon {
+  font-size: 36px;
+}
+
+.serviceLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.servicesControls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+  padding: 12px 16px 0;
+}
+
+.autoPlayBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: var(--idbi-accent);
+  color: white;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrollBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  background: #fff;
+  border: 1px solid #ccc;
+  color: #666;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scrollBtn:hover {
+  background: var(--idbi-accent);
+  color: #fff;
+  border-color: var(--idbi-accent);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .serviceCard {
+    min-width: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contentGrid {
+    grid-template-columns: 1fr;
+  }
+  .serviceCard {
+    min-width: 110px;
+    padding: 16px 8px;
+  }
+  .serviceIcon {
+    font-size: 28px;
+  }
+}

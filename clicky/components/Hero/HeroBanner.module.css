@@ -1,0 +1,578 @@
+/* ===== HERO BANNER - Pixel-perfect match to sbi.bank.in ===== */
+
+.hero {
+  position: relative;
+}
+
+.heroRow {
+  display: flex;
+  width: 100%;
+}
+
+/* --- Carousel --- */
+.carouselArea {
+  flex: 1;
+  position: relative;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1s ease;
+  pointer-events: none;
+}
+
+.slideActive {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+}
+
+.slideBgImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.slideOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,31,68,0.95) 0%, rgba(0,31,68,0.7) 40%, rgba(0,31,68,0.3) 100%);
+  z-index: 1;
+}
+
+.slideInner {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  z-index: 2;
+}
+
+/* SBI Logo inside slide */
+.sbiLogo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 50px 0;
+}
+
+.sbiLogoText {
+  display: flex;
+  flex-direction: column;
+}
+
+.sbiName {
+  font-family: var(--font-heading);
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.sbiTag {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  letter-spacing: 0.5px;
+}
+
+.sbiTag em {
+  color: var(--idbi-gold);
+  font-style: normal;
+}
+
+/* Slide content */
+.slideContent {
+  padding: 20px 50px;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+/* Important banner */
+.importantBanner {
+  margin-bottom: 30px;
+  margin-top: 10px;
+}
+
+.importantRed {
+  display: inline-block;
+  position: relative;
+}
+
+.importantRed span {
+  display: inline-block;
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 900;
+  padding: 6px 30px;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.importantRed::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 0;
+  bottom: 0;
+  width: 16px;
+  background: #c0392b;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.importantWhite {
+  margin-top: 4px;
+  position: relative;
+}
+
+.importantWhite span {
+  font-family: var(--font-heading);
+  font-size: 48px;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 4px;
+  line-height: 1.2;
+}
+
+.underlineGold {
+  width: 280px;
+  height: 4px;
+  background: var(--idbi-gold);
+  margin-top: 8px;
+  border-radius: 2px;
+}
+
+/* Slide text */
+.slideText {
+  margin-top: 20px;
+}
+
+.slideHeading {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.urlBox {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 30px;
+  padding: 10px 24px;
+  gap: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.urlBox span:first-child {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+}
+
+.urlSearch {
+  font-size: 20px;
+  color: var(--idbi-accent);
+}
+
+/* Bottom banner (gold strip) */
+.bottomBanner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--idbi-gold);
+  padding: 12px 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.bottomBanner p {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--idbi-primary);
+}
+
+.bellIcon {
+  font-size: 28px;
+}
+
+/* Graphics */
+.slideGraphics {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.graphicMockup {
+  width: 200px;
+  height: 260px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  position: relative;
+  transform: perspective(600px) rotateY(-8deg);
+}
+
+.mockupScreen {
+  position: absolute;
+  top: 20px;
+  left: 15px;
+  right: 15px;
+  height: 100px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+}
+
+.mockupChart {
+  position: absolute;
+  bottom: 30px;
+  left: 15px;
+  right: 15px;
+  height: 80px;
+  background: linear-gradient(135deg, rgba(245,130,32,0.2), rgba(0,131,108,0.2));
+  border-radius: 4px;
+}
+
+/* Slide 2 & 3 */
+.slideMainTitle {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.slideSubheading {
+  font-size: 20px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 20px;
+}
+
+.slideBullets {
+  list-style: none;
+  padding: 0;
+}
+
+.slideBullets li {
+  color: #fff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  padding-left: 20px;
+  position: relative;
+}
+
+.slideBullets li::before {
+  content: '●';
+  position: absolute;
+  left: 0;
+  color: var(--idbi-gold);
+  font-size: 10px;
+  top: 5px;
+}
+
+.slideDesc {
+  font-size: 18px;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 24px;
+}
+
+.slideDesc strong {
+  color: var(--idbi-gold);
+}
+
+.slideCtas {
+  display: flex;
+  gap: 12px;
+}
+
+.slideCtaBtn {
+  background: var(--idbi-gold);
+  color: var(--idbi-primary) !important;
+  font-weight: 700;
+  padding: 10px 28px;
+  border-radius: 4px;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.slideCtaBtn:hover {
+  background: var(--idbi-gold-light);
+  color: var(--idbi-primary) !important;
+}
+
+/* Dots */
+.dotsBar {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 5;
+}
+
+.dot {
+  width: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.35);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 0;
+}
+
+.dot:hover {
+  background: rgba(255,255,255,0.6);
+}
+
+.dotActive {
+  background: var(--idbi-gold);
+  width: 28px;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: #f8f9fc;
+}
+
+/* Interest Rates */
+.ratesBox {
+  border-bottom: 1px solid #e0e4ea;
+}
+
+.ratesTitle {
+  background: var(--idbi-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 16px;
+  letter-spacing: 0.5px;
+}
+
+.ratesContent {
+  padding: 12px 16px;
+}
+
+.ratesSelect {
+  width: 100%;
+  padding: 7px 10px;
+  border: 2px solid var(--idbi-gold);
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--idbi-primary);
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  margin-bottom: 12px;
+}
+
+.rateDisplay {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.rateNum {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--idbi-primary);
+  line-height: 1.2;
+}
+
+.rateSuffix {
+  display: block;
+  font-size: 12px;
+  color: #333;
+  font-weight: 500;
+}
+
+.rateDate {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.rateTnc {
+  text-align: right;
+  font-size: 11px;
+  color: #e74c3c;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.rateButtons {
+  display: flex;
+  gap: 6px;
+}
+
+.btnOutline {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  border: 2px solid var(--idbi-primary);
+  border-radius: 3px;
+  color: var(--idbi-primary) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.btnOutline:hover {
+  background: var(--idbi-primary);
+  color: #fff !important;
+}
+
+.btnFilled {
+  flex: 1;
+  text-align: center;
+  padding: 6px 4px;
+  background: var(--idbi-gold);
+  border: 2px solid var(--idbi-gold);
+  border-radius: 3px;
+  color: var(--idbi-primary) !important;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.btnFilled:hover {
+  background: var(--idbi-gold-light);
+  border-color: var(--idbi-gold-light);
+  color: var(--idbi-primary) !important;
+}
+
+/* Quick Links */
+.quickBox {
+  flex: 1;
+}
+
+.quickTitle {
+  background: var(--gradient-gold);
+  color: var(--idbi-primary);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 8px 16px;
+  letter-spacing: 0.5px;
+}
+
+.quickList {
+  padding: 6px 16px;
+}
+
+.quickItem {
+  display: block;
+  padding: 8px 0;
+  font-size: 12px;
+  color: var(--idbi-primary) !important;
+  font-weight: 500;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  text-align: center;
+  transition: color 0.15s;
+}
+
+.quickItem:hover {
+  color: var(--idbi-accent) !important;
+}
+
+.quickItem:last-child {
+  border-bottom: none;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .carouselArea {
+    min-height: 400px;
+  }
+  .slideInner {
+    min-height: 400px;
+  }
+  .importantRed span,
+  .importantWhite span {
+    font-size: 32px;
+  }
+  .sidebar {
+    width: 240px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroRow {
+    flex-direction: column;
+  }
+  .carouselArea {
+    min-height: 320px;
+  }
+  .slideInner {
+    min-height: 320px;
+  }
+  .sbiLogo {
+    padding: 20px 20px 0;
+  }
+  .slideContent {
+    padding: 16px 20px;
+  }
+  .importantRed span,
+  .importantWhite span {
+    font-size: 24px;
+    letter-spacing: 2px;
+  }
+  .slideHeading {
+    font-size: 18px;
+  }
+  .urlBox span:first-child {
+    font-size: 16px;
+  }
+  .bottomBanner {
+    padding: 8px 20px;
+  }
+  .bottomBanner p {
+    font-size: 13px;
+  }
+  .slideGraphics {
+    display: none;
+  }
+  .sidebar {
+    width: 100%;
+  }
+  .dotsBar {
+    bottom: 50px;
+  }
+}

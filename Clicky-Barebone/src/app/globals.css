@@ -1,0 +1,212 @@
+/* ===== SBI-GFF Global Design System ===== */
+
+/* --- CSS Custom Properties --- */
+:root {
+  /* Brand Colors */
+  --idbi-navy: #004d3d;
+  --idbi-primary: #005d4b;
+  --idbi-primary-dark: #004d3d;
+  --idbi-primary-deeper: #003d30;
+  --idbi-accent: #00836C;
+  --idbi-accent-light: #00a887;
+  --idbi-gold: #F58220;
+  --idbi-gold-light: #f7a050;
+  --idbi-orange: #F58220;
+  --idbi-white: #ffffff;
+  --idbi-light-bg: #f5f8f6;
+  --idbi-lighter-bg: #fafcfb;
+  --idbi-text: #2c3e50;
+  --idbi-text-light: #6c7a89;
+  --idbi-border: #d6dde5;
+  --idbi-success: #2ecc71;
+  --idbi-danger: #e74c3c;
+
+  /* Gradients */
+  --gradient-header: linear-gradient(135deg, #004d3d 0%, #003d30 100%);
+  --gradient-hero: linear-gradient(160deg, #f0f6f4 0%, #ffffff 100%);
+  --gradient-gold: linear-gradient(90deg, #F58220 0%, #f7a050 100%);
+  --gradient-cta: linear-gradient(90deg, #F58220 0%, #f7a050 100%);
+  --gradient-subnav: linear-gradient(90deg, #005d4b 0%, #00836C 50%, #005d4b 100%);
+
+  /* Typography */
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Outfit', 'Inter', sans-serif;
+  --font-size-xs: 0.7rem;
+  --font-size-sm: 0.8rem;
+  --font-size-base: 0.925rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.15rem;
+  --font-size-xl: 1.4rem;
+  --font-size-2xl: 1.8rem;
+  --font-size-3xl: 2.4rem;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Borders & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.16);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* Z-index layers */
+  --z-header: 1000;
+  --z-dropdown: 1100;
+  --z-floating: 900;
+  --z-overlay: 1200;
+}
+
+/* --- Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  color: var(--idbi-text);
+  background: var(--idbi-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--idbi-accent);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* --- Utility Classes --- */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Scrollbar --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--idbi-light-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--idbi-accent);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--idbi-primary);
+}
+
+/* --- Selection --- */
+::selection {
+  background: var(--idbi-accent);
+  color: var(--idbi-white);
+}
+
+/* --- Focus visible --- */
+:focus-visible {
+  outline: 2px solid var(--idbi-accent);
+  outline-offset: 2px;
+}
+
+/* --- Keyframes --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}

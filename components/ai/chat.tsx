@@ -5,7 +5,57 @@ import { Sparkles, X, ArrowUp } from "lucide-react";
 import { Message, newChat } from "./new_chat";
 import { usePathname, useRouter } from "next/navigation";
 
+type Chip = { label: string; message: string };
 
+const CHIPS_BY_ROUTE: Record<string, Chip[]> = {
+    "/app": [
+        { label: "Best performing channel?", message: "What is the best performing channel?" },
+        { label: "Show customer profiles", message: "Show me customer profile insights" },
+        { label: "Schedule assignments", message: "Can you assign and schedule tasks?" },
+    ],
+    "/app/customer-profiling": [
+        { label: "Top customer segment?", message: "What is the top segment profile?" },
+        { label: "High-value triggers", message: "What are the most frequent triggers for high-value customers?" },
+    ],
+    "/app/ab-tests": [
+        { label: "Running experiments", message: "Show me the current A/B experiments" },
+        { label: "Best variant?", message: "Which experiment variant is winning?" },
+    ],
+    "/app/advertising": [
+        { label: "Ads breakdown", message: "Give me the breakdown of ads performance" },
+        { label: "Work on ads", message: "Can you work on new ads campaigns?" },
+    ],
+    "/app/schemes-map": [
+        { label: "Regional insights", message: "What insights do you have for my region?" },
+        { label: "Top performing area", message: "Which region is performing best?" },
+    ],
+    "/app/investing-mf": [
+        { label: "Investment overview", message: "Show me the mutual fund investment overview" },
+        { label: "Top funds", message: "Which mutual funds are performing best?" },
+    ],
+    "/app/international-transfer": [
+        { label: "Transfer status", message: "What's the status of international transfers?" },
+        { label: "Exchange rates", message: "Show me current exchange rates" },
+    ],
+    "/app/cards": [
+        { label: "Card applications", message: "Show me recent credit card applications" },
+        { label: "Top card product?", message: "Which card product is most popular?" },
+    ],
+    "/app/corporate-lending": [
+        { label: "Loan pipeline", message: "Show me the corporate loan pipeline" },
+        { label: "Lending insights", message: "What are the latest lending insights?" },
+    ],
+    "/app/calendar-scheduling": [
+        { label: "Today's schedule", message: "Can you assign and schedule tasks?" },
+        { label: "Pending assignments", message: "Who has pending assignments?" },
+    ],
+};
+
+const DEFAULT_CHIPS: Chip[] = [
+    { label: "Best performing channel?", message: "What is the best performing channel?" },
+    { label: "Customer insights", message: "Show me customer profile insights" },
+    { label: "Schedule tasks", message: "Can you assign and schedule tasks?" },
+];
 
 const INITIAL_MESSAGES: Message[] = [
     {
@@ -19,11 +69,14 @@ export default function AiBubbleChat() {
     const router = useRouter();
     const pathname = usePathname();
 
-
     const [open, setOpen] = useState(false);
     const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
     const [draft, setDraft] = useState("");
     const scrollRef = useRef<HTMLDivElement>(null);
+
+    const userMessageCount = messages.filter((m) => m.role === "user").length;
+    const chips = CHIPS_BY_ROUTE[pathname] ?? DEFAULT_CHIPS;
+    const showChips = userMessageCount < 2;
 
     useEffect(() => {
         if (open) {
@@ -31,9 +84,8 @@ export default function AiBubbleChat() {
         }
     }, [open, messages]);
 
-    function handleSend() {
-        const text = draft.trim();
-        if (!text) return;
+    function sendMessage(text: string) {
+        if (!text.trim()) return;
 
         const userMsg: Message = { id: crypto.randomUUID(), role: "user", text };
         setMessages((prev) => [...prev, userMsg]);
@@ -45,6 +97,14 @@ export default function AiBubbleChat() {
                 newChat(userMsg, router, pathname)
             ]);
         }, 600);
+    }
+
+    function handleSend() {
+        sendMessage(draft);
+    }
+
+    function handleChipClick(chip: Chip) {
+        sendMessage(chip.message);
     }
 
     return (
@@ -65,6 +125,20 @@ export default function AiBubbleChat() {
                             <Bubble key={m.id} role={m.role} text={m.text} />
                         ))}
                     </div>
+
+                    {showChips && (
+                        <div className="flex flex-wrap gap-1.5 px-2">
+                            {chips.map((chip) => (
+                                <button
+                                    key={chip.label}
+                                    onClick={() => handleChipClick(chip)}
+                                    className="rounded-brand-pill border border-brand-sage/25 bg-brand-white px-3 py-1.5 text-xs font-medium text-brand-sage shadow-sm transition-all hover:bg-brand-sage-soft hover:border-brand-sage/40 active:scale-95"
+                                >
+                                    {chip.label}
+                                </button>
+                            ))}
+                        </div>
+                    )}
 
                     <div className="flex items-center gap-2 rounded-brand-pill bg-brand-white px-4 py-2.5 shadow-[0_8px_24px_-8px_rgba(43,42,40,0.18)]">
                         <input
